@@ -1,0 +1,39 @@
+# MGLSI News — Version 1
+
+Application simple (PHP + MySQL/MariaDB, sans framework/MVC) qui affiche des actualités, un menu de catégories dynamique, un filtre par catégorie, et le détail d'un article.
+
+## Fichiers
+
+- `mglsi_news.sql` — script de création de la base (fourni par le professeur)
+- `config.php` — connexion PDO à la base
+- `index.php` — page d'accueil : liste des actualités + menu dynamique + filtre
+- `article.php` — page de détail d'un article (`article.php?id=1`)
+- `style.css` — mise en forme
+
+## Installation
+
+1. Importer la base de données :
+   ```bash
+   mysql -u root -p < mglsi_news.sql
+   ```
+   Cela crée la base `mglsi_news`, les tables `Article`/`Categorie`, les données de test, et l'utilisateur `mglsi_user` (mot de passe `passer`) utilisé par `config.php`.
+
+2. Placer le dossier dans le répertoire servi par votre serveur PHP (ex. `htdocs` pour XAMPP/WAMP, ou lancer le serveur intégré) :
+   ```bash
+   php -S localhost:8000
+   ```
+
+3. Ouvrir `http://localhost:8000/index.php`.
+
+## Fonctionnement
+
+- **Menu dynamique** : `index.php` et `article.php` interrogent la table `Categorie` (`SELECT id, libelle FROM Categorie`) à chaque chargement. Ajouter une ligne dans `Categorie` (ex. "Société") la fait apparaître automatiquement dans le menu, sans toucher au code.
+- **Filtrage** : cliquer sur une catégorie envoie `index.php?categorie=ID`. La requête ajoute alors `WHERE a.categorie = :categorieId`.
+- **Détail d'un article** : chaque titre pointe vers `article.php?id=ID`, qui récupère l'article et sa catégorie via une jointure avec `Categorie`.
+- Toutes les requêtes utilisent des **requêtes préparées PDO** (protection contre les injections SQL), et l'affichage passe par `htmlspecialchars()` (protection contre le XSS).
+
+## Prochaines versions (déjà anticipées, pas encore faites)
+
+- V2 : réorganisation en MVC.
+- V3 : CRUD (ajout / modification / suppression d'articles).
+- V4 : API / web services.
